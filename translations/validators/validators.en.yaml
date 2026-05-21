@@ -1,0 +1,5 @@
+account_exists: Account with this name is exists
+password_min: Your password should have at least
+chars: chars
+empty_password: Please enter password
+mail_error: There is a problem with the e-mail

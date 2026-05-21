@@ -12,13 +12,14 @@ use App\Form\KsiazkiType;
 use Twig\Loader\FilesystemLoader;
 use Twig\Environment;
 
-class BooksController extends AbstractController
+class BooksController extends BaseController
 {   
     #[Route('/', name: 'home')]
     public function index() : Response
     {
         return $this->render('index.html.twig', [
-            'app_name' => $_ENV["APP_NAME"]
+            'app_name' => $_ENV["APP_NAME"],
+            'locales' => $this->app_locales
         ]);
     }
     
@@ -69,6 +70,7 @@ class BooksController extends AbstractController
         {
             $view = $this->renderView('bundles/TwigBundle/Exception/error404.html.twig', [
                 'app_name' => $_ENV["APP_NAME"],
+                'locales' => $this->app_locales
             ], 404);
             
             return new Response($view, 404);
@@ -82,7 +84,8 @@ class BooksController extends AbstractController
             'pageNum' => $pageNum,
             'countRows' => $countRows,
             'a' => $a,
-            'countPages' => $countPages
+            'countPages' => $countPages,
+            'locales' => $this->app_locales
         ]);
     }
     
@@ -104,7 +107,8 @@ class BooksController extends AbstractController
         
         return $this->render('books/add_edit.html.twig', [
             'app_name' => $_ENV["APP_NAME"],
-            'form' => $form
+            'form' => $form,
+            'locales' => $this->app_locales
         ]);
     }
     
@@ -124,7 +128,8 @@ class BooksController extends AbstractController
         
         return $this->render('books/add_edit.html.twig', [
             'app_name' => $_ENV["APP_NAME"],
-            'form' => $form
+            'form' => $form,
+            'locales' => $this->app_locales
         ]);
     }
     

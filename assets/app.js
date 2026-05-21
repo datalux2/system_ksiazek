@@ -1,4 +1,6 @@
-import './bootstrap.js';
+import './styles/app.scss';
+import 'bootstrap';
+import bsCustomFileInput from 'bs-custom-file-input';
 /*
  * Welcome to your app's main JavaScript file!
  *
@@ -7,12 +9,18 @@ import './bootstrap.js';
  */
 
 // any CSS you import will output into a single css file (app.css in this case)
-import './styles/app.scss';
+
 
 // start the Stimulus application
 import './bootstrap';
 
+import 'jquery-ui';
+
+bsCustomFileInput.init();
+
 const $ = require('jquery');
+
+require('bootstrap');
 
 $(document).ready(function() {
     $('.delete_link').click(function() {

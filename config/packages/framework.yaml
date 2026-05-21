@@ -2,6 +2,10 @@
 framework:
     secret: '%env(APP_SECRET)%'
     #csrf_protection: true
+    #form:
+        #csrf_protection:
+            #enabled: true
+            #field_name: 'token'
     http_method_override: false
     handle_all_throwables: true
 

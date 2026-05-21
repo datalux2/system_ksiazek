@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block subtitle %} - Rejestracja{% endblock %}
+
+{% block body %}
+    {% for flash_success in app.flashes('success') %}
+        <div class="alert alert-success" role="alert">{{ flash_success }}</div>
+    {% endfor %}
+    {% for flash_error in app.flashes('verify_email_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+    {% for flash_error in app.flashes('mail_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error|raw }}</div>
+    {% endfor %}
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="card-title">{{ 'registering'|trans }}</h1>
+                </div>
+                <div class="card-body">
+                    {{ form_start(registrationForm) }}
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.email, 'email'|trans) }}
+                        {{ form_widget(registrationForm.email) }}
+                        {{ form_errors(registrationForm.email) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.plainPassword, 'password'|trans) }}
+                        {{ form_widget(registrationForm.plainPassword) }}
+                        {{ form_errors(registrationForm.plainPassword) }}
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-primary">{{ 'register'|trans }}</button>
+                        </div>
+                    </div>
+                    {{ form_end(registrationForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+{% endblock %}

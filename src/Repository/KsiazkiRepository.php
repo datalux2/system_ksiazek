@@ -20,7 +20,7 @@ class KsiazkiRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Ksiazki::class);
     }
-    
+
     public function getAllPagination(int $countRows, int $offset)
     {
         return $this->createQueryBuilder('k')
@@ -30,7 +30,7 @@ class KsiazkiRepository extends ServiceEntityRepository
                 ->getQuery()
                 ->getResult();
     }
-    
+
     public function getCountAllRows()
     {
         return $this->createQueryBuilder('k')

@@ -1,0 +1,5 @@
+account_exists: Już istnieje konto o tej nazwie
+password_min: Twoje hasło powinno mieć przynajmniej
+chars: znaków
+empty_password: Proszę wpisać hasło
+mail_error: Wystąpił problem z mailem

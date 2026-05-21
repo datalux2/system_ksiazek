@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block subtitle %} - Logowanie{% endblock %}
+
+{% block body %}
+    {% if error %}
+        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="card-title">{{ 'login'|trans }}</h1>
+                </div>
+                <div class="card-body">
+                    {{ form_start(loginForm) }}
+                    <div class="mb-3">
+                        {{ form_label(loginForm.email, 'email'|trans) }}
+                        {{ form_widget(loginForm.email) }}
+                        {{ form_errors(loginForm.email) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(loginForm.plainPassword, 'password'|trans) }}
+                        {{ form_widget(loginForm.plainPassword) }}
+                        {{ form_errors(loginForm.plainPassword) }}
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-primary">{{ 'register'|trans }}</button>
+                        </div>
+                    </div>
+                    {{ form_widget(loginForm._token) }}
+                    {{ form_end(loginForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {#
+        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+        See https://symfony.com/doc/current/security/remember_me.html
+
+        <div class="checkbox mb-3">
+            <label>
+                <input type="checkbox" name="_remember_me"> Remember me
+            </label>
+        </div>
+    #}
+    
+{% endblock %}
